@@ -39,7 +39,7 @@ const updateFlag = (element) =>{
 btn.addEventListener("click", async (evt)=>{
     evt.preventDefault();
     let amount = document.querySelector(".amount input")
-    let amtValue = amount.value;
+    let amtValue = BigInt(amount.value);
     if (amtValue==="" || amtValue <0){
         amtValue = 0;
         amount.value = 0;
@@ -53,6 +53,8 @@ btn.addEventListener("click", async (evt)=>{
     res = await fetch(url);
     let data = await res.json();
     let rate = data[fROM][tO];
-    finalAmt = rate*amtValue;
+    const rateScaled = BigInt(Math.round(data[fROM][tO] * 1000));
+    const result = (amtValue * rateScaled) / BigInt(1000);
+    finalAmt = result
     msg.innerText = `${amtValue} ${fromCurr.value} = ${finalAmt} ${toCurr.value}`
 })
